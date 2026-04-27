@@ -1,5 +1,4 @@
 #include "unity_config.h"
-#include "unity.h"
 #include <stdio.h>
 #include "telemetry.h"
 

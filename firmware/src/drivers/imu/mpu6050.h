@@ -1,17 +1,38 @@
 #ifndef MPU6050_H
 #define MPU6050_H
 
-#ifdef __cplusplus
-extern "C" {
+#include <stdint.h>
+
+#ifndef TEST
+#include <Wire.h>
 #endif
 
-void mpu6050_init();
+typedef struct {
+    float acc_x;
+    float acc_y;
+    float acc_z;
 
-void mpu6050_read_acc(float *x, float *y, float *z);
-void mpu6050_read_gyro(float *x, float *y, float *z);
+    float gyro_x;
+    float gyro_y;
+    float gyro_z;
+} mpu6050_data_t;
 
-#ifdef __cplusplus
+#ifdef TEST
+// 🔹 Mock controlado pelo teste
+extern mpu6050_data_t mock_imu;
+
+static inline void mpu6050_read(mpu6050_data_t *data) {
+    *data = mock_imu;
 }
+
+static inline void mpu6050_init(void) {}
+
+#else
+
+// 🔹 Implementação real (produção)
+void mpu6050_init(void);
+void mpu6050_read(mpu6050_data_t *data);
+
 #endif
 
 #endif

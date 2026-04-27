@@ -124,7 +124,10 @@
 # Ceedling do the work for you!
 :files:
   :test: []
-  :source: []
+  :source:
+    - ../../src/**
+  :exclude:
+    - ../../src/drivers/imu/mpu6050.c 
 
 # Compilation symbols to be injected into builds
 # See documentation for advanced options:
